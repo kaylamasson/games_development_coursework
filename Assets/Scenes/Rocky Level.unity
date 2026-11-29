@@ -2932,7 +2932,7 @@ Transform:
   m_GameObject: {fileID: 375935515}
   serializedVersion: 2
   m_LocalRotation: {x: -0.008036879, y: -0.15254922, z: -0.98689455, w: -0.051993415}
-  m_LocalPosition: {x: -9.42, y: 8.046, z: 8.994}
+  m_LocalPosition: {x: -9.42, y: 8.011, z: 8.994}
   m_LocalScale: {x: 0.62785, y: 0.62785, z: 0.62785}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11424,14 +11424,14 @@ RectTransform:
   m_GameObject: {fileID: 1505277482}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.573301, y: 10.681406, z: 1.5680479}
+  m_LocalScale: {x: 4.006266, y: 16.62944, z: 2.4412289}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1533394887}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -223, y: 60}
+  m_AnchoredPosition: {x: -38, y: 60}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1505277484
@@ -11454,7 +11454,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Welcome!
+  m_text: you're awake! finally!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e6694dbd481780948a1796197829424d, type: 2}
   m_sharedMaterial: {fileID: -7311089440408808835, guid: e6694dbd481780948a1796197829424d, type: 2}
@@ -11481,14 +11481,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36.35
+  m_fontSize: 18
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -11498,7 +11498,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -11803,7 +11803,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1533394887
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11821,7 +11821,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -144.8}
+  m_AnchoredPosition: {x: 0, y: -403.3}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1533394888
@@ -15961,7 +15961,7 @@ Camera:
     height: 0.2
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 8
+  field of view: 9
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -16763,17 +16763,33 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Note
       objectReference: {fileID: 0}
+    - target: {fileID: 8299555852674403552, guid: 01cdfc9a0e5d3fe478d951a2f716de15, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071997647889095212, guid: 01cdfc9a0e5d3fe478d951a2f716de15, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.648151
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071997647889095212, guid: 01cdfc9a0e5d3fe478d951a2f716de15, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3.6481514
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071997647889095212, guid: 01cdfc9a0e5d3fe478d951a2f716de15, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.6481514
+      objectReference: {fileID: 0}
     - target: {fileID: 9071997647889095212, guid: 01cdfc9a0e5d3fe478d951a2f716de15, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.0009999275
       objectReference: {fileID: 0}
     - target: {fileID: 9071997647889095212, guid: 01cdfc9a0e5d3fe478d951a2f716de15, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.06066033
+      value: -0.06066
       objectReference: {fileID: 0}
     - target: {fileID: 9071997647889095212, guid: 01cdfc9a0e5d3fe478d951a2f716de15, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.09831998
+      value: -0.09832
       objectReference: {fileID: 0}
     - target: {fileID: 9071997647889095212, guid: 01cdfc9a0e5d3fe478d951a2f716de15, type: 3}
       propertyPath: m_LocalRotation.w

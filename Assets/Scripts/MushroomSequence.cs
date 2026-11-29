@@ -29,11 +29,14 @@ public class MushroomSequence : MonoBehaviour
     void Update()
     {
         //Debug.Log(mushroomCounter); 
-
-        if (mushroomCounter > 5)
+        if (!sequenceComplete)
         {
-            SequenceComplete(); 
+            if (mushroomCounter > 5)
+            {
+                SequenceComplete(); 
+            }
         }
+        
     }
 
 
@@ -110,6 +113,8 @@ public class MushroomSequence : MonoBehaviour
         Debug.Log("Oh! Looks like that did something...");
 
         rocketPart.SetActive(true); 
+        
+        sequenceComplete = true;
 
 
 

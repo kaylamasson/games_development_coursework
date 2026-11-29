@@ -51,7 +51,7 @@ public class PickUpNote : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Note")
+        if ((other.tag == "Note") && (this.gameObject.GetComponent<PickUpItems>().getHoldingItem() == false))
         {
             ShowPanel(); 
             //only pick up item if player is within trigger zone
@@ -92,6 +92,11 @@ public class PickUpNote : MonoBehaviour
         lookPanel.SetActive(false);
     }
 
+
+    public bool getNoteDisplayed()
+    {
+        return noteDisplayed; 
+    }
     
 
 

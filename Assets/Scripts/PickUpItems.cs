@@ -76,7 +76,7 @@ public class PickUpItems : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Item")
+        if ((other.tag == "Item") && (this.gameObject.GetComponent<PickUpNote>().getNoteDisplayed() == false))
         {
             ShowPanel(); 
 
@@ -119,6 +119,11 @@ public class PickUpItems : MonoBehaviour
     void HidePanel()
     {
         pickUpTextPanel.SetActive(false);
+    }
+
+    public bool getHoldingItem()
+    {
+        return holdingItem; 
     }
 
 }
