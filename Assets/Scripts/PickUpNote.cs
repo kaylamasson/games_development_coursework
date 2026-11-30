@@ -1,3 +1,4 @@
+using StarterAssets;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,6 +15,8 @@ public class PickUpNote : MonoBehaviour
     private bool noteDisplayed = false;
 
     public GameObject lookPanel; 
+
+    public GameState gsm; 
 
 
     void Start()
@@ -73,6 +76,7 @@ public class PickUpNote : MonoBehaviour
         HidePanel();
         note.SetActive(true); 
         noteDisplayed = true;
+        gsm.LockCameraPosition();
         
     }
 
@@ -80,6 +84,7 @@ public class PickUpNote : MonoBehaviour
     {
         note.SetActive(false);
         noteDisplayed = false;
+        gsm.UnlockCameraPosition(); 
     }
 
     void ShowPanel()
