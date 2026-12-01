@@ -10,6 +10,7 @@ public class MushroomSequence : MonoBehaviour
  
     private int mushroomCounter = 1; 
 
+    public GameObject updatePanel;
 
     void Start()
     {
@@ -56,7 +57,12 @@ public class MushroomSequence : MonoBehaviour
     void SequenceComplete()
     {
 
-        Debug.Log("Oh! Looks like that did something...");
+        //Debug.Log("Oh! Looks like that did something...");
+
+        updatePanel.GetComponent<ShowUpdate>().ShowPanel();
+
+        updatePanel.GetComponent<ShowUpdate>().SetUpdateText("Oh, looks like that did something...");
+
 
         rocketPart.SetActive(true); 
         
