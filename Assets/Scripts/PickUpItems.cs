@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
+using TMPro;
+
 public class PickUpItems : MonoBehaviour
 {
 
@@ -20,6 +22,10 @@ public class PickUpItems : MonoBehaviour
 
     private bool holdingItem;
 
+    public TMP_Text grabText; 
+
+
+
     
 
 
@@ -30,6 +36,14 @@ public class PickUpItems : MonoBehaviour
 
         holdingItem = false; 
 
+        grabText.SetText("Q - Pick Up");
+
+
+    }
+
+    void Update()
+    {
+        //Debug.Log(holdingItem);
     }
 
     void OnEnable()
@@ -57,12 +71,17 @@ public class PickUpItems : MonoBehaviour
                 grabObject = item.GetComponent<GrabObject>(); 
                 grabObject.Grab(objectGrabPointTransform);
                 holdingItem = true;
+                grabText.SetText("Q - Drop");
+
             }
  
         } else
         {
             grabObject.Drop();
-            holdingItem = false;  
+            holdingItem = false; 
+            grabText.SetText("Q - Pick Up");
+
+             
         }
         
 
@@ -85,7 +104,9 @@ public class PickUpItems : MonoBehaviour
 
             //only pick up item if player is within trigger zone
             trigger = true;
-            Debug.Log("Pick up? \n");
+
+            
+
         }
         
     }
@@ -99,7 +120,6 @@ public class PickUpItems : MonoBehaviour
 
     void HideItem()
     {
-        //item.GetComponent<MeshRenderer>().enabled = false;
 
         Debug.Log("You picked up an item.");
 

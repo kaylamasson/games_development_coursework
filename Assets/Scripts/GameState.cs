@@ -15,7 +15,6 @@ public class GameState : MonoBehaviour
 
 
 
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -67,19 +66,6 @@ public class GameState : MonoBehaviour
         {
             miniMap.enabled = false;
         }
-
-        //Debug.Log("tab pressed"); 
-        // if (miniMap.enabled == true)
-        // {
-        //     miniMap.enabled = false;
-        //     //Debug.Log("map hidden");
-
-        // } else
-        // {
-        //     miniMap.enabled = true;
-        //     //Debug.Log("map shown");
-
-        // }
     }
 
     public void LockCameraPosition()

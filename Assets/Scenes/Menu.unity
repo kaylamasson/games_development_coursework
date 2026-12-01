@@ -1843,6 +1843,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1070526469129196224, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.59181595
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070526469129196224, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.59181595
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070526469129196224, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.59181595
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070526469129196224, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -1872,11 +1884,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1070526469129196224, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -4.933716
       objectReference: {fileID: 0}
     - target: {fileID: 1070526469129196224, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -33
       objectReference: {fileID: 0}
     - target: {fileID: 1070526469129196224, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1901,6 +1913,14 @@ PrefabInstance:
     - target: {fileID: 7222992043563646167, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8503148267447288178, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -510
+      objectReference: {fileID: 0}
+    - target: {fileID: 8503148267447288178, guid: 9899ed6a00770024f8946315e829d1a0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 291
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
