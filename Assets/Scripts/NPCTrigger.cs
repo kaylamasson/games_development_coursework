@@ -19,15 +19,18 @@ public class NPCTrigger : MonoBehaviour
 
     public TMP_Text dialogueText; 
 
-    // public string [] welcomeDialogue = new string[]{"Oh, finally, you're awake!",
-    //                                                 "Your ship took some damage...",
-    //                                                 "Here, I made a list of the missing parts",
-    //                                                 "You can view them by pressing <u>tab</u>"} ;
-
     string[] welcomeDialogue = new string[] {"Oh, finally, you're awake!", 
     "Your ship took some damage...", 
     "Here, I made a list of the missing parts",
     "You can view them by pressing <u>TAB</u>"};
+
+    // string[] puzzleDialogue = new string[] {"Look what I found!", 
+    // "", 
+    // "",
+    // ""};
+
+    private bool triggerPuzzle; 
+
 
     void Start()
     {

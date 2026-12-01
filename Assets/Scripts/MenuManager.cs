@@ -17,7 +17,16 @@ public class MenuManager : MonoBehaviour
         CloseSettings();
 
         textSizeSlider.value = 40; 
-        
+
+        if (!PlayerPrefs.HasKey("fontSize"))
+        {
+            PlayerPrefs.SetFloat("fontSize", 40f); 
+            Load();
+        } else
+        {
+            Load(); 
+        }
+
     }
 
     // Update is called once per frame
@@ -25,6 +34,11 @@ public class MenuManager : MonoBehaviour
     {
         //check for key press
         
+    }
+
+    public void LoadMenu()
+    {
+        SceneManager.LoadScene("Menu");
     }
 
     public void LoadGame()
@@ -46,6 +60,17 @@ public class MenuManager : MonoBehaviour
     {
         //set text size to slider value
         text.fontSize = textSizeSlider.value; 
+        Save(); 
+    }
+
+    void Load()
+    {
+        textSizeSlider.value = PlayerPrefs.GetFloat("fontSize");
+    }
+
+    void Save()
+    {
+        PlayerPrefs.SetFloat("fontSize", textSizeSlider.value);
     }
 
 
