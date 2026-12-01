@@ -24,6 +24,7 @@ public class RocketTrigger : MonoBehaviour
         if (piecesFound == 3)
         {
             FixRocket(); 
+
         }
 
     }
@@ -35,6 +36,9 @@ public class RocketTrigger : MonoBehaviour
         {
 
             piecesFound ++; 
+
+            //updates checklist and scores out item 
+            other.gameObject.GetComponent<StrikethroughText>().ScoreOut(); 
 
             //hide rocket part item
             other.gameObject.SetActive(false); 

@@ -1,6 +1,6 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro; 
 
 public class NPCTrigger : MonoBehaviour
 {
@@ -9,19 +9,34 @@ public class NPCTrigger : MonoBehaviour
 
     private bool trigger = false;
   
-    public GameObject dialogue; 
+    public GameObject dialoguePanel; 
 
     private bool dialogueDisplayed = false;
 
     public GameObject talkPanel; 
 
+    private int dialogueCounter;
+
+    public TMP_Text dialogueText; 
+
+    // public string [] welcomeDialogue = new string[]{"Oh, finally, you're awake!",
+    //                                                 "Your ship took some damage...",
+    //                                                 "Here, I made a list of the missing parts",
+    //                                                 "You can view them by pressing <u>tab</u>"} ;
+
+    string[] welcomeDialogue = new string[] {"Oh, finally, you're awake!", 
+    "Your ship took some damage...", 
+    "Here, I made a list of the missing parts",
+    "You can view them by pressing <u>TAB</u>"};
 
     void Start()
     {
 
         talkPanel.SetActive(false);
 
-        dialogue.SetActive(false);
+        dialoguePanel.SetActive(false);
+
+        dialogueCounter = 0; 
         
 
     }
@@ -42,14 +57,18 @@ public class NPCTrigger : MonoBehaviour
 
         if (trigger)
         {
-            if (!dialogueDisplayed)
-            {          
-                ShowDialogue();
-            } 
-            else
-            {
-                HideDialogue();
-            }
+            //if player is in trigger zone and presses E
+            Debug.Log(" E PRESSED "); 
+            DisplayDialogue(); 
+
+            // if (!dialogueDisplayed)
+            // {          
+            //     ShowDialogue();
+            // } 
+            // else
+            // {
+            //     HideDialogue();
+            // }
         }
 
         
@@ -60,25 +79,56 @@ public class NPCTrigger : MonoBehaviour
         if (other.tag == "Player")
         {
             ShowPanel(); 
+
             //only pick up item if player is within trigger zone
             trigger = true;
 
-            Debug.Log("Talk? \n");
+            //Debug.Log("Talk? \n");
         }
         
+    }
+
+    void DisplayDialogue()
+    {
+        
+        if (dialogueCounter < welcomeDialogue.Length)
+        {
+            HidePanel();
+
+            //show dialogue panel
+            dialoguePanel.SetActive(true); 
+
+            //set text to dialogue in array
+            dialogueText.SetText(welcomeDialogue[dialogueCounter]); 
+
+            //increase counter for array
+            dialogueCounter ++;
+        } else
+        {
+            //hide dialogue panel
+            HideDialogue();
+
+            //reset dialogue counter 
+            dialogueCounter = 0; 
+        }
+         
     }
 
     void ShowDialogue()
     {
         HidePanel();
-        dialogue.SetActive(true);
+
+        dialoguePanel.SetActive(true);
+
+        dialogueText.SetText(welcomeDialogue[dialogueCounter]); 
+
         dialogueDisplayed = true;
     }
 
     void HideDialogue()
     {
         //ShowPanel();
-        dialogue.SetActive(false);
+        dialoguePanel.SetActive(false);
         dialogueDisplayed = false;
     }
 

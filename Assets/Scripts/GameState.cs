@@ -7,6 +7,7 @@ public class GameState : MonoBehaviour
     public Camera miniMap;
 
     public GameObject settingsPanel;
+    public GameObject checklistPanel; 
 
     public Toggle mapToggle; 
 
@@ -20,12 +21,13 @@ public class GameState : MonoBehaviour
     {
         miniMap.enabled = false;     
         CloseSettings();
+        CloseChecklist();
 
     }
 
     void Update()
     {
-        if (Input.GetKeyDown("tab"))
+        if (Input.GetKeyDown("escape"))
         {
             if (!settingsPanel.activeSelf)
             {
@@ -35,6 +37,17 @@ public class GameState : MonoBehaviour
                 CloseSettings(); 
             }
         } 
+
+        if (Input.GetKeyDown("tab"))
+        {
+            if (!checklistPanel.activeSelf)
+            {
+                OpenChecklist();
+            } else
+            {
+                CloseChecklist(); 
+            }
+        }
     }
 
     public void OpenSettings()
@@ -54,6 +67,16 @@ public class GameState : MonoBehaviour
         HideCursor(); 
         UnlockCameraPosition();
 
+    }
+
+    public void OpenChecklist()
+    {
+        checklistPanel.SetActive(true); 
+    }
+
+    public void CloseChecklist()
+    {
+        checklistPanel.SetActive(false); 
     }
 
     public void ToggleMiniMap()

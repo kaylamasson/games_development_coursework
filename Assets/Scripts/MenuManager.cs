@@ -1,5 +1,7 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 public class MenuManager : MonoBehaviour
 {
 
@@ -7,15 +9,21 @@ public class MenuManager : MonoBehaviour
 
     public AudioSource audioSource; 
 
+    public Slider textSizeSlider; 
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         CloseSettings();
+
+        textSizeSlider.value = 40; 
+        
     }
 
     // Update is called once per frame
     void Update()
     {
+        //check for key press
         
     }
 
@@ -33,4 +41,12 @@ public class MenuManager : MonoBehaviour
     {
         settingsPanel.SetActive(false); 
     }
+
+    public void ScaleText(TMP_Text text)
+    {
+        //set text size to slider value
+        text.fontSize = textSizeSlider.value; 
+    }
+
+
 }

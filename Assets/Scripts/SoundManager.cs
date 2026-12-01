@@ -9,9 +9,12 @@ public class SoundManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        volumeSlider.value = 0.5f;
+
+
         if (!PlayerPrefs.HasKey("musicVolume"))
         {
-            PlayerPrefs.SetFloat("musicVolume", 1); 
+            PlayerPrefs.SetFloat("musicVolume", 0.5f); 
             Load();
         } else
         {
