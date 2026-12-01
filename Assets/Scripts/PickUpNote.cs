@@ -2,6 +2,7 @@ using StarterAssets;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PickUpNote : MonoBehaviour
 {
@@ -10,7 +11,7 @@ public class PickUpNote : MonoBehaviour
 
     private bool trigger = false;
   
-    public GameObject note; 
+    private GameObject note; 
 
     private bool noteDisplayed = false;
 
@@ -21,7 +22,7 @@ public class PickUpNote : MonoBehaviour
 
     void Start()
     {
-        note.SetActive(false);
+        //note.SetActive(false);
     }
 
 
@@ -56,11 +57,14 @@ public class PickUpNote : MonoBehaviour
     {
         if ((other.tag == "Note") && (this.gameObject.GetComponent<PickUpItems>().getHoldingItem() == false))
         {
+
+            note = other.gameObject; 
+
             ShowPanel(); 
+
+
             //only pick up item if player is within trigger zone
             trigger = true;
-
-            Debug.Log("Look? \n");
         }
         
     }
@@ -74,17 +78,26 @@ public class PickUpNote : MonoBehaviour
     void ShowNote()
     {
         HidePanel();
-        note.SetActive(true); 
+
+        note.GetComponent<DisplayNote>().ShowNote(); 
+
+
+        //note.SetActive(true); 
+
         noteDisplayed = true;
+
         gsm.LockCameraPosition();
+        gsm.PauseGame(); 
         
     }
 
     void HideNote()
     {
-        note.SetActive(false);
+        note.GetComponent<DisplayNote>().HideNote();
+
         noteDisplayed = false;
         gsm.UnlockCameraPosition(); 
+        gsm.ResumeGame(); 
     }
 
     void ShowPanel()
