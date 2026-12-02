@@ -19,6 +19,8 @@ public class PickUpNote : MonoBehaviour
 
     public GameState gsm; 
 
+    public AudioSource paperAudioSource;
+
 
     void Start()
     {
@@ -79,6 +81,8 @@ public class PickUpNote : MonoBehaviour
     {
         HidePanel();
 
+        paperAudioSource.Play();
+        
         note.GetComponent<DisplayNote>().ShowNote(); 
 
 

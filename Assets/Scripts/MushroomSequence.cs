@@ -12,6 +12,8 @@ public class MushroomSequence : MonoBehaviour
 
     public GameObject updatePanel;
 
+    public AudioSource revealAudioSource;
+
     void Start()
     {
         sequenceComplete = false;
@@ -28,6 +30,8 @@ public class MushroomSequence : MonoBehaviour
             if (mushroomCounter > 5)
             {
                 SequenceComplete(); 
+                sequenceComplete = true; 
+
             }
         }
         
@@ -58,6 +62,7 @@ public class MushroomSequence : MonoBehaviour
     {
 
         //Debug.Log("Oh! Looks like that did something...");
+        revealAudioSource.Play(); 
 
         updatePanel.GetComponent<ShowUpdate>().ShowPanel();
 
@@ -66,7 +71,7 @@ public class MushroomSequence : MonoBehaviour
 
         rocketPart.SetActive(true); 
         
-        sequenceComplete = true;
+        //sequenceComplete = true;
 
 
         

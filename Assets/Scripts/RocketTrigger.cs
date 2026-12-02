@@ -11,6 +11,17 @@ public class RocketTrigger : MonoBehaviour
     public GameObject pickUpTextPanel;
     public int piecesFound; 
 
+    public bool rocketFixed = false;
+
+    //sound effects
+    public AudioSource winAudioSource; 
+    public AudioSource repairAudioSource; 
+
+    public AudioSource dingAudioSource; 
+
+
+
+
 
     void Start()
     {
@@ -21,10 +32,10 @@ public class RocketTrigger : MonoBehaviour
 
     void Update()
     {
-        if (piecesFound == 3)
+        if ((piecesFound == 3) && (rocketFixed == false))
         {
             FixRocket(); 
-
+            rocketFixed = true;
         }
 
     }
@@ -51,6 +62,8 @@ public class RocketTrigger : MonoBehaviour
             updatePanel.GetComponent<ShowUpdate>().ShowPanel(); 
             updatePanel.GetComponent<ShowUpdate>().SetUpdateText("Item found!"); 
 
+            dingAudioSource.Play(); 
+            repairAudioSource.Play(); 
             
         }
     }
@@ -63,6 +76,8 @@ public class RocketTrigger : MonoBehaviour
 
 
         //trigger feedback update text
+        winAudioSource.Play(); 
+
         updatePanel.GetComponent<ShowUpdate>().ShowPanel(); 
         updatePanel.GetComponent<ShowUpdate>().SetUpdateText("You fixed the rocket"); 
 
